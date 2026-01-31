@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux/es/exports";
 import { useWeatherData } from "../../Hooks/Hooks";
 import { action } from "../../Interface/common";
 import {
+  clearWeatherAction,
   forecastActionThunk,
   weatherActionThunk,
 } from "../../Store/Action/ActionWeather";
@@ -19,6 +20,7 @@ export const Home = () => {
   let userNameFunc = (value: string) => {
     dispatch(weatherActionThunk(value) as unknown as action);
     dispatch(forecastActionThunk(value) as unknown as action);
+    dispatch(clearWeatherAction() as unknown as action);
   };
 
   useEffect(() => {
