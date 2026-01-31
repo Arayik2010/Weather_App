@@ -6,6 +6,7 @@ export const FETCH_WEATHER_PENDING = "FETCH_WEATHER_PENDING";
 export const FETCH_WEATHER_SUCCESS = "FETCH_WEATHER_SUCCESS";
 export const FETCH_WEATHER_ERROR = "FETCH_WEATHER_ERROR";
 export const FETCY_FORECAST_SUCCESS = "FETCY_FORECAST_SUCCESS";
+export const CLEAR_WEATHER = "CLEAR_WEATHER";
 
 const WeatherPendingAction = () => ({
   type: FETCH_WEATHER_PENDING,
@@ -25,6 +26,11 @@ const ForecastSuccessAction = (forecastData: null) => ({
 const WeatherErrorAction = (error: string) => ({
   type: FETCH_WEATHER_ERROR,
   payload: error,
+});
+
+export const clearWeatherAction = () => ({
+  type: CLEAR_WEATHER,
+  payload: "",
 });
 
 export const weatherActionThunk =

@@ -5,6 +5,7 @@ import {
   FETCH_WEATHER_PENDING,
   FETCH_WEATHER_SUCCESS,
   FETCY_FORECAST_SUCCESS,
+  CLEAR_WEATHER,
 } from "../Action/ActionWeather";
 
 interface weatherState {
@@ -45,6 +46,12 @@ export const weatherDataReducer = (
       return {
         ...state,
         error: action.payload,
+      };
+    case CLEAR_WEATHER:
+      return {
+        ...state,
+        weatherData: [],
+        forecastData: null,
       };
     default:
       return state;
